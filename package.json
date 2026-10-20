@@ -1,7 +1,7 @@
 {
   "name": "@v0idd0/slugmint",
-  "version": "1.0.1",
-  "description": "slugmint — URL slug generator with proper transliteration for 40+ scripts (Russian, Greek, Arabic, Hebrew, Chinese pinyin, Japanese romaji, Korean romanization, Hindi, Thai). Free forever from vøiddo.",
+  "version": "1.0.3",
+  "description": "URL slug generator for Latin diacritics, Cyrillic, Greek, Hebrew, Arabic and German ß. No dependencies.",
   "main": "src/index.js",
   "type": "module",
   "bin": {
@@ -13,13 +13,16 @@
   "keywords": [
     "slug",
     "slugify",
-    "url",
+    "url-slug",
+    "slug-generator",
+    "unicode",
     "transliteration",
+    "cyrillic",
+    "greek",
     "seo",
     "i18n",
     "cli",
-    "developer-tools",
-    "voiddo"
+    "developer-tools"
   ],
   "author": "vøiddo <support@voiddo.com> (https://voiddo.com)",
   "license": "MIT",
@@ -39,15 +42,10 @@
     "node": ">=14"
   },
   "files": [
-    "bin/",
-    "src/",
-    "LICENSE",
-    "README.md"
-  ],
-  "os": [
-    "darwin",
-    "linux",
-    "win32"
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "funding": {
     "type": "individual",

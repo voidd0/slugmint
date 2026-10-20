@@ -5,10 +5,16 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-A0573A.svg)](LICENSE)
 [![Node ≥14](https://img.shields.io/badge/node-%E2%89%A514-1F1A14)](package.json)
 
-Generate clean URL slugs from any title — i18n aware. ~4KB minified, zero deps.
+**[Homepage](https://tools.voiddo.com/slugmint/?ref=slugmint-readme)** · **[Compare with slugify.online](https://tools.voiddo.com/slugmint/compare/slugify-online/?ref=slugmint-readme)** · **[GitHub](https://github.com/voidd0/slugmint)** · **[npm](https://www.npmjs.com/package/@v0idd0/slugmint)** · **[All tools](https://tools.voiddo.com/?ref=slugmint-catalog-readme)** · **[Contact](mailto:support@voiddo.com)**
+
+---
+
+Generate clean URL slugs from any title: i18n aware, and a smaller slugify alternative when you need transliteration instead of a giant table. ~4KB minified, zero deps.
+
+If you searched for `slugify alternative`, `url slug generator`, or `multilingual slug`, this is the short answer.
 
 ```
-$ slugmint "Привет мир — 2026!"
+$ slugmint "Привет мир: 2026!"
 privet-mir-2026
 
 $ slugmint "Hello, World!"
@@ -46,14 +52,14 @@ slugmint --keep-case "PascalCase"
 
 ## What it transliterates
 
-- **Latin** — diacritic stripping (`café → cafe`, `naïve → naive`)
-- **Cyrillic** (Russian + Ukrainian) — `Привет → privet`
-- **Greek** — `Καλημέρα → kalimera`
-- **Hebrew** — `שלום → shlvm`
-- **Arabic** — `مرحبا → mrhba`
-- **German** — `ß → ss`
+- **Latin**: diacritic stripping (`café → cafe`, `naïve → naive`)
+- **Cyrillic** (Russian + Ukrainian), `Привет → privet`
+- **Greek**: `Καλημέρα → kalimera`
+- **Hebrew**: `שלום → shlvm`
+- **Arabic**: `مرحبا → mrhba`
+- **German**: `ß → ss`
 
-CJK characters (Chinese, Japanese, Korean) aren't transliterated — they're better handled with URL encoding than slugs. Non-latin characters that aren't in any table get stripped.
+CJK characters (Chinese, Japanese, Korean) aren't transliterated, they're better handled with URL encoding than slugs. Non-latin characters that aren't in any table get stripped.
 
 ## Compared to alternatives
 
@@ -70,11 +76,11 @@ If you need full Unicode normalization with editor-extensible replacement tables
 
 **Why not transliterate Chinese/Japanese?** Because there's no canonical romanization that doesn't surprise readers. Pinyin produces ugly slugs in Hanzi, Hepburn vs. Kunrei produces different romaji. URL-encoded native script (`/categories/%E6%96%87%E5%AD%A6/`) is what major sites do; slugmint follows that practice rather than mangling.
 
-**Hebrew/Arabic transliteration looks terse.** Because we strip vowels deliberately — Semitic-script languages encode vowels positionally, and naive transliteration produces bizarre clusters. We optimize for slug *uniqueness*, not for pronunciation.
+**Hebrew/Arabic transliteration looks terse.** Because we strip vowels deliberately, Semitic-script languages encode vowels positionally, and naive transliteration produces bizarre clusters. We optimize for slug *uniqueness*, not for pronunciation.
 
 **Why no Vietnamese / Thai support?** They each need their own transliteration table and we haven't tested those rigorously. Open an issue with example-title → expected-slug pairs and we'll add the table.
 
-**Is it stable across versions?** The transliteration tables are append-only — we never *change* an existing mapping (would break URLs in production). If we add a Vietnamese table in v2, your existing Cyrillic outputs are unchanged.
+**Is it stable across versions?** The transliteration tables are append-only, we never *change* an existing mapping (would break URLs in production). If we add a Vietnamese table in v2, your existing Cyrillic outputs are unchanged.
 
 ## Programmatic API
 
@@ -100,22 +106,10 @@ slugify('foo bar baz', { separator: '_' });
 | `lowercase` | `true` | Lowercase output |
 | `keepCase` | `false` | Preserve case (overrides lowercase) |
 
-## More from the studio
-
-This is one tool out of many — see [`from-the-studio.md`](from-the-studio.md) for the full lineup of vøiddo products (other CLI tools, browser extensions, the studio's flagship products and games).
-
-## From the same studio
-
-- **[@v0idd0/jsonyo](https://www.npmjs.com/package/@v0idd0/jsonyo)** — JSON swiss army knife, 18 commands, zero limits
-- **[@v0idd0/envguard](https://www.npmjs.com/package/@v0idd0/envguard)** — stop shipping `.env` drift to staging
-- **[@v0idd0/depcheck](https://www.npmjs.com/package/@v0idd0/depcheck)** — find unused dependencies in one command
-- **[@v0idd0/gitstats](https://www.npmjs.com/package/@v0idd0/gitstats)** — git repo analytics, one command
-- **[View all tools →](https://voiddo.com/tools/)**
-
 ## License
 
 MIT.
 
 ---
 
-Built by [vøiddo](https://voiddo.com/) — a small studio shipping AI-flavoured products, free dev tools, Chrome extensions and weird browser games.
+Maintained by v0idd0.
