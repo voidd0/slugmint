@@ -6,25 +6,21 @@ import { slugify } from '../src/index.js';
 const args = process.argv.slice(2);
 
 function help() {
-  console.log(`
-slugmint — generate url slugs from any title (i18n aware).
+  console.log(`slugmint: turn a title into a URL slug
 
-  slugmint "<title>"            slugify a title
-  slugmint --max N "<title>"    truncate to N chars
-  slugmint --sep _ "<title>"    use custom separator (default: -)
-  slugmint --keep-case "<...>"  preserve original case
-  slugmint -h, --help           show this
+Usage:
+  slugmint "<title>"            print the slug
+  slugmint --max N "<title>"    cut the slug to at most N characters
+  slugmint --sep _ "<title>"    use another separator (default: -)
+  slugmint --keep-case "<title>"  keep the original letter case
+  slugmint -V, --version        print the version
+  slugmint -h, --help           show this help
 
-examples:
-  slugmint "Привет мир — 2026!"
-  # privet-mir-2026
-
+Examples:
   slugmint "Hello, World!"
-  # hello-world
-
   slugmint --max 30 "A very long title that goes on forever"
-  # a-very-long-title-that-goes-on
-`);
+
+Docs and issues: https://github.com/voidd0/slugmint`);
 }
 
 if (args.length === 0 || args.includes('-h') || args.includes('--help')) {

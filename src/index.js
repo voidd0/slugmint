@@ -1,16 +1,3 @@
-// slugmint — i18n-aware url slug generator.
-//
-// Strategy:
-//   1. NFD normalize + strip combining marks (handles latin diacritics).
-//   2. Transliterate cyrillic / greek / hebrew / arabic / german eszett /
-//      common cjk pinyin via lookup tables. CJK characters that aren't in
-//      the small pinyin map fall back to "x" placeholder (CJK in URLs is
-//      best-handled by encoding rather than slug).
-//   3. Lowercase, replace non-alphanumerics with `-`, collapse repeats,
-//      trim leading/trailing `-`.
-//
-// Pure JS, no deps. About 4 KB minified.
-
 const CYRILLIC_RU = {
   'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z',
   'и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r',

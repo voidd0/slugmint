@@ -1,7 +1,7 @@
 {
   "name": "@v0idd0/slugmint",
-  "version": "1.0.3",
-  "description": "URL slug generator for Latin diacritics, Cyrillic, Greek, Hebrew, Arabic and German ß. No dependencies.",
+  "version": "1.0.4",
+  "description": "Turns a title into a URL slug. Handles Latin diacritics, Cyrillic, Greek, Hebrew, Arabic and German ß, with a max length and a custom separator.",
   "main": "src/index.js",
   "type": "module",
   "bin": {
@@ -19,36 +19,28 @@
     "transliteration",
     "cyrillic",
     "greek",
-    "seo",
-    "i18n",
-    "cli",
-    "developer-tools"
+    "cli"
   ],
   "author": "vøiddo <support@voiddo.com> (https://voiddo.com)",
   "license": "MIT",
-  "homepage": "https://tools.voiddo.com/slugmint/",
+  "homepage": "https://voiddo.com/packages/#slugmint",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/voidd0/slugmint.git"
   },
   "bugs": {
-    "url": "https://github.com/voidd0/slugmint/issues",
-    "email": "support@voiddo.com"
+    "url": "https://github.com/voidd0/slugmint/issues"
   },
   "publishConfig": {
     "access": "public"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=18"
   },
   "files": [
     "bin",
     "src",
     "README.md",
     "LICENSE"
-  ],
-  "funding": {
-    "type": "individual",
-    "url": "https://voiddo.com/contact/"
-  }
+  ]
 }
