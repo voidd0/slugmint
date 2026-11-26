@@ -5,7 +5,7 @@
   "main": "src/index.js",
   "type": "module",
   "bin": {
-    "slugmint": "./bin/slugmint.js"
+    "slugmint": "bin/slugmint.js"
   },
   "scripts": {
     "test": "node test.js"
